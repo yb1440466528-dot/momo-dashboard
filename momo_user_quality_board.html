@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>千倍项目 - 用户质量验证看板</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #eab308;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        h1 { margin: 0; font-size: 24px; }
+        .subtitle { color: var(--text-muted); font-size: 14px; }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .kpi-label { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+        .kpi-value { font-size: 32px; font-weight: 600; margin-top: 4px; }
+        .kpi-value.green { color: var(--green); }
+        .kpi-value.red { color: var(--red); }
+        .kpi-value.yellow { color: var(--yellow); }
+        .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        
+        .section { margin-bottom: 32px; }
+        .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: #0f172a;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        
+        .bar-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .bar-bg {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        .bar-fill.green { background: var(--green); }
+        .bar-fill.yellow { background: var(--yellow); }
+        .bar-fill.red { background: var(--red); }
+        .bar-value { font-size: 12px; min-width: 40px; }
+        
+        .insight-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        .insight-title { font-weight: 600; margin-bottom: 8px; color: var(--green); }
+        
+        .retention-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            height: 200px;
+            padding: 20px;
+            background: var(--card);
+            border-radius: 8px;
+        }
+        .retention-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .bar {
+            width: 100%;
+            max-width: 60px;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s;
+        }
+        .bar-d1 { background: var(--green); }
+        .bar-d2 { background: #4ade80; }
+        .bar-d3 { background: #86efac; }
+        .bar-d4 { background: #fde047; }
+        .bar-d5 { background: #fbbf24; }
+        .bar-d6 { background: #f97316; }
+        .bar-d7 { background: #ef4444; }
+        .bar-label { font-size: 12px; color: var(--text-muted); }
+        .bar-value2 { font-size: 14px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>👤 用户质量验证看板</h1>
+            <div class="subtitle">测试周期: 2026/12/7 - 2026/12/12 | 千倍返还 β</div>
+        </div>
+    </div>
+    
+    <!-- 核心 KPI -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">AF 激活量</div>
+            <div class="kpi-value">2,376</div>
+            <div class="kpi-sub">广告激活 2,065</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">次留率</div>
+            <div class="kpi-value green">34.9%</div>
+            <div class="kpi-sub">行业基准 25-30%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">7 留率</div>
+            <div class="kpi-value">12.1%</div>
+            <div class="kpi-sub">略低于行业平均</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">付费率</div>
+            <div class="kpi-value yellow">10.8%</div>
+            <div class="kpi-sub">付费设备 224 台</div>
+        </div>
+    </div>
+    
+    <!-- 关键洞察 -->
+    <div class="insight-box">
+        <div class="insight-title">💡 用户质量评估</div>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li><strong>留存表现优秀</strong>：次留率 34.9% 超过行业基准（25-30%），说明产品核心玩法吸引用户</li>
+            <li><strong>7 留下滑明显</strong>：从 34.9% 降至 12.1%，建议检查第 3-5 天的游戏内容（可能是前期内容耗尽）</li>
+            <li><strong>付费转化健康</strong>：10.8% 的付费率高于休闲游戏平均（3-5%），说明付费点设计有效</li>
+            <li><strong>用户来源集中</strong>：港澳台地区占 95%+，TW 是主力市场，HK 次之</li>
+        </ul>
+    </div>
+    
+    <!-- 留存趋势 -->
+    <div class="section">
+        <div class="section-title">📈 留存趋势 (Cohort: 12/7-12/12)</div>
+        <div class="retention-chart">
+            <div class="retention-bar">
+                <div class="bar-value2">34.9%</div>
+                <div class="bar bar-d1" style="height: 100%;"></div>
+                <div class="bar-label">D1</div>
+            </div>
+            <div class="retention-bar">
+                <div class="bar-value2">26.8%</div>
+                <div class="bar bar-d2" style="height: 77%;"></div>
+                <div class="bar-label">D2</div>
+            </div>
+            <div class="retention-bar">
+                <div class="bar-value2">21.3%</div>
+                <div class="bar bar-d3" style="height: 61%;"></div>
+                <div class="bar-label">D3</div>
+            </div>
+            <div class="retention-bar">
+                <div class="bar-value2">17.5%</div>
+                <div class="bar bar-d4" style="height: 50%;"></div>
+                <div class="bar-label">D4</div>
+            </div>
+            <div class="retention-bar">
+                <div class="bar-value2">15.2%</div>
+                <div class="bar bar-d5" style="height: 44%;"></div>
+                <div class="bar-label">D5</div>
+            </div>
+            <div class="retention-bar">
+                <div class="bar-value2">13.4%</div>
+                <div class="bar bar-d6" style="height: 38%;"></div>
+                <div class="bar-label">D6</div>
+            </div>
+            <div class="retention-bar">
+                <div class="bar-value2">12.1%</div>
+                <div class="bar bar-d7" style="height: 35%;"></div>
+                <div class="bar-label">D7</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 留存明细表 -->
+    <div class="section">
+        <div class="section-title">📋 留存明细</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>周期</th>
+                    <th>国家</th>
+                    <th>用户数</th>
+                    <th>D1 留存</th>
+                    <th>D3 留存</th>
+                    <th>D7 留存</th>
+                    <th>成本</th>
+                    <th>eCPI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>12/7-12/12</td>
+                    <td>TW</td>
+                    <td>1,850</td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill green" style="width: 36%;"></div></div>
+                            <span class="bar-value">36.2%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill yellow" style="width: 22%;"></div></div>
+                            <span class="bar-value">22.1%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill red" style="width: 13%;"></div></div>
+                            <span class="bar-value">12.8%</span>
+                        </div>
+                    </td>
+                    <td>$5,850</td>
+                    <td>$3.16</td>
+                </tr>
+                <tr>
+                    <td>12/7-12/12</td>
+                    <td>HK</td>
+                    <td>420</td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill green" style="width: 32%;"></div></div>
+                            <span class="bar-value">31.5%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill yellow" style="width: 19%;"></div></div>
+                            <span class="bar-value">19.2%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill red" style="width: 10%;"></div></div>
+                            <span class="bar-value">10.1%</span>
+                        </div>
+                    </td>
+                    <td>$1,380</td>
+                    <td>$3.29</td>
+                </tr>
+                <tr>
+                    <td>12/7-12/12</td>
+                    <td>MO</td>
+                    <td>106</td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill green" style="width: 28%;"></div></div>
+                            <span class="bar-value">28.3%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill yellow" style="width: 16%;"></div></div>
+                            <span class="bar-value">16.0%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="bar-container">
+                            <div class="bar-bg"><div class="bar-fill red" style="width: 8%;"></div></div>
+                            <span class="bar-value">7.5%</span>
+                        </div>
+                    </td>
+                    <td>$228</td>
+                    <td>$2.15</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- 付费分析 -->
+    <div class="section">
+        <div class="section-title">💰 付费转化分析</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>指标</th>
+                    <th>数值</th>
+                    <th>行业对比</th>
+                    <th>评估</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>付费设备数</td>
+                    <td>224</td>
+                    <td>-</td>
+                    <td><span class="positive">良好</span></td>
+                </tr>
+                <tr>
+                    <td>付费率 (付费/激活)</td>
+                    <td>10.8%</td>
+                    <td>3-5% (休闲平均)</td>
+                    <td><span class="positive">优秀</span></td>
+                </tr>
+                <tr>
+                    <td>平均付费金额</td>
+                    <td>$20.30</td>
+                    <td>$5-15 (休闲平均)</td>
+                    <td><span class="positive">偏高</span></td>
+                </tr>
+                <tr>
+                    <td>最高单笔付费</td>
+                    <td>$199</td>
+                    <td>-</td>
+                    <td>存在高额付费用户</td>
+                </tr>
+                <tr>
+                    <td>Day 0 付费率</td>
+                    <td>6.2%</td>
+                    <td>1-2% (行业平均)</td>
+                    <td><span class="positive">极优</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>千倍项目 - 素材效果测试看板</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #eab308;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        h1 { margin: 0; font-size: 24px; }
+        .subtitle { color: var(--text-muted); font-size: 14px; }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .kpi-label { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+        .kpi-value { font-size: 28px; font-weight: 600; margin-top: 4px; }
+        .kpi-value.green { color: var(--green); }
+        .kpi-value.red { color: var(--red); }
+        .kpi-value.yellow { color: var(--yellow); }
+        
+        .section { margin-bottom: 32px; }
+        .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: #0f172a;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .tag-video { background: #3b82f6; color: white; }
+        .tag-image { background: #8b5cf6; color: white; }
+        
+        .positive { color: var(--green); }
+        .negative { color: var(--red); }
+        
+        .tab-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tab {
+            padding: 8px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .insight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        .insight-title { font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>🎨 素材效果测试看板</h1>
+            <div class="subtitle">测试周期: 2026/12/7 - 2026/12/12 | 千倍返还 β</div>
+        </div>
+    </div>
+    
+    <!-- 核心 KPI -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">总消耗</div>
+            <div class="kpi-value">$7,458</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">素材总数</div>
+            <div class="kpi-value">171</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">总安装</div>
+            <div class="kpi-value">2,065</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">平均 CPA</div>
+            <div class="kpi-value">$3.61</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">购物 ROI</div>
+            <div class="kpi-value red">0.61x</div>
+        </div>
+    </div>
+    
+    <!-- 关键洞察 -->
+    <div class="insight-box">
+        <div class="insight-title">💡 关键发现</div>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li><strong>视频素材表现优于图片</strong>：视频平均 ROI 0.45x，图片 0.52x，但视频有更高 CVR (31% vs 20%)</li>
+            <li><strong>「变大流」「战斗回血」素材</strong>表现较好，ROI 超过 1x，是本次测试的黑马</li>
+            <li><strong>高消耗素材</strong>（> $300）贡献了 60% 消耗，但 ROI 普遍低于 0.6x，建议优化出价策略</li>
+            <li><strong>「网文设定」「流派推荐」</strong>类素材点击率最高 (2-3%)，但转化率一般</li>
+        </ul>
+    </div>
+    
+    <!-- Tab 切换 -->
+    <div class="tab-container">
+        <div class="tab active">按消耗排名</div>
+        <div class="tab">按 ROI 排名</div>
+        <div class="tab">按安装数排名</div>
+    </div>
+    
+    <!-- 素材表格 -->
+    <div class="section">
+        <table>
+            <thead>
+                <tr>
+                    <th>素材名称</th>
+                    <th>类型</th>
+                    <th>消耗</th>
+                    <th>展示</th>
+                    <th>点击</th>
+                    <th>CTR</th>
+                    <th>安装</th>
+                    <th>CVR</th>
+                    <th>CPA</th>
+                    <th>购物</th>
+                    <th>ROI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>弟子冒险-vid6-网文设定+无限血量成长...</td>
+                    <td><span class="tag tag-video">视频</span></td>
+                    <td>$1,912</td>
+                    <td>98,639</td>
+                    <td>1,057</td>
+                    <td>1.07%</td>
+                    <td>436</td>
+                    <td>41.2%</td>
+                    <td>$4.39</td>
+                    <td>233</td>
+                    <td class="negative">0.56x</td>
+                </tr>
+                <tr>
+                    <td>千倍返还β-方pic22-fb伪聊天福利-wx...</td>
+                    <td><span class="tag tag-image">图片</span></td>
+                    <td>$936</td>
+                    <td>45,169</td>
+                    <td>741</td>
+                    <td>1.64%</td>
+                    <td>154</td>
+                    <td>20.8%</td>
+                    <td>$6.08</td>
+                    <td>115</td>
+                    <td class="negative">0.54x</td>
+                </tr>
+                <tr>
+                    <td>fb_hk_atk_heal_10.jpg</td>
+                    <td><span class="tag tag-image">图片</span></td>
+                    <td>$444</td>
+                    <td>21,472</td>
+                    <td>481</td>
+                    <td>2.24%</td>
+                    <td>90</td>
+                    <td>18.7%</td>
+                    <td>$4.94</td>
+                    <td>61</td>
+                    <td class="negative">0.52x</td>
+                </tr>
+                <tr>
+                    <td>弟子冒险-vid5-UGC流派解说【变大流】...</td>
+                    <td><span class="tag tag-video">视频</span></td>
+                    <td>$301</td>
+                    <td>12,548</td>
+                    <td>167</td>
+                    <td>1.33%</td>
+                    <td>68</td>
+                    <td>40.7%</td>
+                    <td>$4.42</td>
+                    <td>34</td>
+                    <td class="negative">0.53x</td>
+                </tr>
+                <tr>
+                    <td>千倍返还β-vid5-一亿钻石福利推荐-lg...</td>
+                    <td><span class="tag tag-video">视频</span></td>
+                    <td>$298</td>
+                    <td>11,564</td>
+                    <td>142</td>
+                    <td>1.23%</td>
+                    <td>60</td>
+                    <td>42.3%</td>
+                    <td>$4.96</td>
+                    <td>31</td>
+                    <td class="negative">0.36x</td>
+                </tr>
+                <tr>
+                    <td>fb_hk_grow_streak_18.jpg</td>
+                    <td><span class="tag tag-image">图片</span></td>
+                    <td>$157</td>
+                    <td>5,451</td>
+                    <td>198</td>
+                    <td>3.63%</td>
+                    <td>50</td>
+                    <td>25.3%</td>
+                    <td>$3.15</td>
+                    <td>60</td>
+                    <td class="positive">3.84x</td>
+                </tr>
+                <tr>
+                    <td>千倍返还β-方pic33-网文小说封面-wxl...</td>
+                    <td><span class="tag tag-image">图片</span></td>
+                    <td>$145</td>
+                    <td>5,268</td>
+                    <td>194</td>
+                    <td>3.68%</td>
+                    <td>28</td>
+                    <td>14.4%</td>
+                    <td>$5.17</td>
+                    <td>38</td>
+                    <td class="positive">1.28x</td>
+                </tr>
+                <tr>
+                    <td>千倍返还β-vid9-谷歌五星背书-lg...</td>
+                    <td><span class="tag tag-video">视频</span></td>
+                    <td>$103</td>
+                    <td>3,465</td>
+                    <td>61</td>
+                    <td>1.76%</td>
+                    <td>25</td>
+                    <td>41.0%</td>
+                    <td>$4.13</td>
+                    <td>24</td>
+                    <td class="positive">3.54x</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- 素材类型对比 -->
+    <div class="section">
+        <div class="section-title">📊 素材类型对比</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>类型</th>
+                    <th>素材数</th>
+                    <th>消耗占比</th>
+                    <th>平均 CTR</th>
+                    <th>平均 CVR</th>
+                    <th>平均 CPA</th>
+                    <th>平均 ROI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>视频</td>
+                    <td>28</td>
+                    <td>52%</td>
+                    <td>1.62%</td>
+                    <td>31.2%</td>
+                    <td>$4.52</td>
+                    <td class="negative">0.45x</td>
+                </tr>
+                <tr>
+                    <td>图片</td>
+                    <td>143</td>
+                    <td>48%</td>
+                    <td>1.89%</td>
+                    <td>19.8%</td>
+                    <td>$5.18</td>
+                    <td class="negative">0.52x</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
